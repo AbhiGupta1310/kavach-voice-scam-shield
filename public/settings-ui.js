@@ -1,7 +1,7 @@
 // Settings screen: speaking speed and text size apply instantly; the family contact saves on submit.
 import { t } from './i18n.js';
 import { speak, stopSpeaking, setSpeed } from './voice.js';
-import { TEXT_SIZES, saveSettings, normalizeMobile } from './settings.js';
+import { TEXT_SIZES, MAX_FAMILY, saveSettings, maskMobile, addFamilyMember } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -16,23 +16,59 @@ export function applySettings(s) {
   });
 }
 
-export function fillFamilyForm(s) {
-  $('family-name').value = s.familyName;
-  $('family-phone').value = s.familyPhone;
-  $('family-error').hidden = true;
-  $('saved-note').hidden = true;
+const ERRORS = { invalid: 'familyInvalid', duplicate: 'familyDuplicate', full: 'familyFull' };
+
+// Saved people are shown only as masked labels and the inputs always start empty, so the full
+// numbers are never on screen (anyone glancing at the phone, or a screen recording, would see them).
+function memberRow(member, index, settings) {
+  const li = document.createElement('li');
+  li.className = 'saved-contact';
+  const tick = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  tick.setAttribute('class', 'ico');
+  tick.innerHTML = '<use href="#i-check"/>';
+  const text = document.createElement('span');
+  const name = document.createElement('strong');
+  name.textContent = member.name;
+  const number = document.createElement('small');
+  number.textContent = maskMobile(member.phone);
+  text.append(name, number);
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.className = 'link-btn danger-link';
+  remove.textContent = t('familyRemove', settings.lang);
+  remove.addEventListener('click', () => removeFamily(settings, index));
+  li.append(tick, text, remove);
+  return li;
 }
 
-function saveFamily(settings) {
-  const name = $('family-name').value.trim();
-  const raw = $('family-phone').value.trim();
-  const phone = raw ? normalizeMobile(raw) : '';
-  $('family-error').hidden = !raw || Boolean(phone);
-  if (raw && !phone) return;
-  // A number without a name still works; the buttons then say "Call family".
-  Object.assign(settings, { familyName: phone ? name || t('familyDefault', settings.lang) : '', familyPhone: phone });
+export function fillFamilyForm(s) {
+  $('family-name').value = '';
+  $('family-phone').value = '';
+  $('family-error').hidden = true;
+  $('saved-note').hidden = true;
+  $('family-list').replaceChildren(...s.family.map((m, i) => memberRow(m, i, s)));
+  $('family-empty').hidden = s.family.length > 0;
+  const full = s.family.length >= MAX_FAMILY;
+  $('family-full').hidden = !full;
+  $('family-add').hidden = full;
+}
+
+function addFamily(settings) {
+  const error = addFamilyMember(settings, $('family-name').value, $('family-phone').value, t('familyDefault', settings.lang));
+  if (error) {
+    $('family-error').textContent = t(ERRORS[error], settings.lang);
+    $('family-error').hidden = false;
+    return;
+  }
   saveSettings(settings);
+  fillFamilyForm(settings);
   $('saved-note').hidden = false;
+}
+
+function removeFamily(settings, index) {
+  settings.family.splice(index, 1);
+  saveSettings(settings);
+  fillFamilyForm(settings);
 }
 
 export function bindSettings(settings) {
@@ -49,7 +85,7 @@ export function bindSettings(settings) {
   });
   $('family-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    saveFamily(settings);
+    addFamily(settings);
   });
   $('family-form').addEventListener('input', () => { $('saved-note').hidden = true; });
 }

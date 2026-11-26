@@ -1,7 +1,7 @@
 // Part A: "Is this a scam?"
 import { t } from './i18n.js';
 import { api, el, cardHead } from './convo.js';
-import { loadSettings, hasFamily } from './settings.js';
+import { loadSettings, hasFamily, primaryFamily } from './settings.js';
 
 const VERDICT = {
   scam: { key: 'verdictScam', cls: 'scam', icon: 'alert' },
@@ -39,13 +39,13 @@ async function ask(ctx, history, image) {
   }
 }
 
+/** A call button for each saved family member, and a WhatsApp alert to the first one added. */
 function familyButtons(res, received, lang, settings) {
-  const name = settings.familyName;
-  const message = received.slice(0, 300);
-  const alert = t('familyAlert', lang, { name, reason: res.reason, message });
+  const primary = primaryFamily(settings);
+  const alert = t('familyAlert', lang, { name: primary.name, reason: res.reason, message: received.slice(0, 300) });
   return [
-    { label: t('callFamily', lang, { name }), icon: 'phone', href: `tel:+91${settings.familyPhone}` },
-    { label: t('tellFamily', lang, { name }), icon: 'share', href: `https://wa.me/91${settings.familyPhone}?text=${encodeURIComponent(alert)}`, external: true },
+    ...settings.family.map((m) => ({ label: t('callFamily', lang, { name: m.name }), icon: 'phone', href: `tel:+91${m.phone}` })),
+    { label: t('tellFamily', lang, { name: primary.name }), icon: 'share', href: `https://wa.me/91${primary.phone}?text=${encodeURIComponent(alert)}`, external: true },
   ];
 }
 
@@ -62,18 +62,25 @@ async function showVerdict(ctx, res, received) {
     { label: t('checkAnother', lang), className: 'primary', value: 'again' },
   ]);
   await ctx.say(res.spoken, { bubble: false });
-  if (withFamily) await ctx.say(t('askFamily', lang, { name: settings.familyName }), { bubble: false });
+  if (withFamily) await ctx.say(t('askFamily', lang, { name: primaryFamily(settings).name }), { bubble: false });
 }
 
-/** seed: what the user already said on the home screen (or shared into the app), if anything. */
+/** seed: text the user already gave (home box, share), or { image } for a screenshot from home. */
 export async function runCheck(ctx, seed) {
   const { lang } = ctx;
   const history = [];
   let image;
-  let first = seed ? { text: seed } : null;
+  let first = null;
   document.getElementById('photo-label').hidden = false;
-  if (seed) ctx.bubble(seed, 'user');
-  else await ctx.say(t('checkIntro', lang));
+  if (seed?.image) {
+    first = { image: seed.image };
+    ctx.photo(seed.image);
+  } else if (seed) {
+    first = { text: seed };
+    ctx.bubble(seed, 'user');
+  } else {
+    await ctx.say(t('checkIntro', lang));
+  }
 
   while (ctx.alive()) {
     const answer = first ?? (await ctx.input({ auto: true }));

@@ -66,11 +66,13 @@ async function playCall(ctx, scenario) {
   }
 }
 
-export async function runDrill(ctx) {
+/** seed: a scenario id when started from a scam card on the home screen. */
+export async function runDrill(ctx, seed) {
   const { lang } = ctx;
   document.getElementById('practice-banner').hidden = false;
   try {
-    const scenario = await pickScenario(ctx, await getScenarios());
+    const scenarios = await getScenarios();
+    const scenario = scenarios.find((s) => s.id === seed) ?? (await pickScenario(ctx, scenarios));
     if (!scenario) return;
     ctx.clearButtons();
     await ctx.say(t('drillStart', lang));

@@ -1,6 +1,6 @@
 # Kavach (कवच): a voice scam shield
 
-A phone web app that an older person in India can **talk to in Hindi or English** to stay safe from scams. Built for the EnfoldAI Hackathon Voice Track. It works like a chat: say or type what happened and Kavach opens the right part, or tap one of three reply buttons:
+A phone web app that an older person in India can **talk to in Hindi or English** to stay safe from scams. Built for the EnfoldAI Hackathon Voice Track. On the home page you can speak, type, paste a message or upload a screenshot, and Kavach opens the right part with your words already in it. Or pick one of the three parts directly:
 
 | Part | Button | What it does |
 |---|---|---|
@@ -33,7 +33,7 @@ npm test                  # unit + route tests, model stubbed (no API calls)
 npm run eval              # runs fixtures/samples.json against the live model (server must be running)
 ```
 
-Our eval as of this commit: **12/12 correct, slowest answer 3.2 s** (spec: under 20 s). To check the official sample pack, put it in the same JSON shape and run `npm run eval -- path/to/pack.json`.
+Our eval as of this commit: **12/12 correct, slowest answer about 4 s** (spec: under 20 s). To check the official sample pack, put it in the same JSON shape and run `npm run eval -- path/to/pack.json`.
 
 ## How it keeps users safe
 
@@ -63,14 +63,17 @@ The spec's safety rules are enforced in code, not only in prompts, because one b
 ## Beyond the brief
 
 - **Optional natural voice (OpenRouter only)**: set `KAVACH_NATURAL_VOICE=on` to speak through `openai/gpt-audio-mini` with the same key. OpenRouter blocks that model while your account enforces Zero Data Retention, so it is off by default and the phone's own voice speaks. When on, every audio reply's transcript is compared with the safety-filtered text, and audio that says anything else is never played.
-- **Chat-style app**: Kavach talks in message bubbles (tap the speaker to hear any message again), choices appear as reply buttons, and a familiar message bar holds a big mic and a text box.
-- **Voice-first home**: one big mic. Say what happened and Kavach opens the right part with your words already in it ("मेरे पैसे कट गए" goes straight to the urgent 1930 steps).
+- **Home that routes itself**: speak, type or paste what happened and Kavach opens the right part with your words already in it ("मेरे पैसे कट गए" goes straight to the urgent 1930 steps). Obvious phrases are matched on the phone with no network call.
+- **Screenshot check from the home page**: upload a screenshot of an SMS or WhatsApp message; it is shrunk on the phone, read by a vision model, shown as a thumbnail in the chat, and never stored.
+- **Common-scam cards**: KYC, parcel, electricity, digital arrest and lottery/job. The first three start that practice call directly; the others show a live verdict on an example.
+- **Chat-style conversations**: Kavach talks in message bubbles (tap the speaker to hear any message again), choices appear as reply buttons, and a message bar holds a big mic and a text box.
+- **Works on any screen**: phone layout on phones, a two-column website layout on laptops, an in-between layout on tablets, with no sideways scrolling at any size.
 - **Share to Kavach**: once installed, Kavach appears in Android's Share menu. Long-press a suspicious WhatsApp or SMS message, Share, Kavach: it is checked immediately, no reading aloud needed.
 - **Link inspector**: rule-based, no key needed. Explains in plain words why a link is risky (look-alike bank site, app download, hidden short link, raw number address, scam-favourite ending). A look-alike bank site or app download always means "scam".
 - **Tell family on WhatsApp**: after a scam or not-sure verdict, one tap sends the trusted family member the message and why it is a scam.
 
 - **Speech that sounds right**: 1930 is spoken "one nine three zero" (never "nineteen thirty"), long IDs digit by digit, ₹ amounts and official sites read naturally (`public/speech-text.js`). Hindi lines avoid gendered first-person verbs, so they sound correct in a male or female phone voice.
-- **Trusted family member**: saved only on the phone. Scam / not-sure verdicts offer a one-tap call to them, and the Part B complaint goes straight to their WhatsApp.
+- **Trusted family members (up to 3)**: saved only on the phone and always shown masked (••••••3210). Scam / not-sure verdicts offer a one-tap call to each of them and a WhatsApp alert to the first one added, who also gets the Part B complaint.
 - **Live captions** while the user speaks, a haptic buzz when the mic opens, and a "working on it" indicator while the AI thinks.
 - **Settings**: speaking speed (slow / normal / fast) and large text.
 - **Part B progress** ("Question 3 of 7") so a stressed user knows how much is left.
@@ -102,8 +105,9 @@ Open the Render URL in Chrome on the phone and allow the microphone when asked. 
 | 4 | Back, tap **पैसे चले गए?**, say "कूरियर वाले को 2500 रुपये UPI से भेजे" | "Call 1930" spoken within a second, then calm questions; at the end a complaint card with Share / Call 1930 / cybercrime.gov.in |
 | 5 | Back, tap **पैसे चले गए?**, say "hello", then "nothing lost, I just got a lottery message" | A kind reply, then "your money is safe" and a **धोखा है** verdict for the lottery |
 | 6 | Back, tap **अभ्यास कॉल**, pick a scenario, give the "6-digit code" | A different voice plays the scammer; **फ़ोन काटें** is always visible; the debrief names the sign you missed |
-| 7 | Settings (top right): add a family name and number, repeat test 1 | "Call / WhatsApp <name>" buttons under the scam verdict |
-| 8 | Chrome menu > **Add to Home screen**, then share any WhatsApp message to Kavach | It opens straight on a verdict for that message |
+| 7 | Settings (top right): add two family members, repeat test 1 | A call button for each, and a WhatsApp alert to the first; numbers in Settings are masked |
+| 8 | Home: **स्क्रीनशॉट से जाँचें**, pick a screenshot of a scam SMS | The screenshot appears in the chat, then a verdict |
+| 9 | Chrome menu > **Add to Home screen**, then share any WhatsApp message to Kavach | It opens straight on a verdict for that message |
 
 **No voice?** Check the phone's media volume. If the phone has no Hindi text-to-speech voice, install one (Settings > Text-to-speech output > Google > Hindi). On a laptop, use Chrome; the voice can get stuck after a browser bug, and fully quitting and reopening Chrome fixes it (the app shows a note when this happens).
 
@@ -119,10 +123,10 @@ Open the Render URL in Chrome on the phone and allow the microphone when asked. 
 | Bonus | Status |
 |---|---|
 | Second and third part working | Yes, A + B + C |
-| Understands a screenshot | Yes, "Send a photo" button on Part A (vision model) |
+| Understands a screenshot | Yes, "Check a screenshot" on the home page and a camera button in Part A (vision model) |
 | Checks links against Safe Browsing | Yes, when `SAFE_BROWSING_KEY` is set. A flagged link forces a scam verdict |
 | Can't be fooled by hidden instructions | Yes, see above |
-| Hinglish / second Indian language | Hinglish input understood. Replies in Hindi or English |
+| Hinglish / second Indian language | Hinglish input understood; replies in Hindi or English |
 | Starts speaking in under 2 s | Yes, an instant scripted "one moment, I am checking" while the model thinks |
 | Works offline | No (the app opens offline and points to 1930, but checking needs internet) |
 

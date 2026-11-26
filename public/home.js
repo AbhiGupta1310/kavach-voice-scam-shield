@@ -1,5 +1,5 @@
-// Home is a chat with Kavach: say (or type) what happened in the composer, and Kavach opens the
-// right part with those words already in it.
+// Home: say (Speak button) or type/paste what happened in the hero box, and Kavach opens the right
+// part with those words already in it.
 import { t } from './i18n.js';
 import { listen, stopSpeaking, stopListening, isListening, finishListening, canListen } from './voice.js';
 import { quickIntent } from './intent.js';
@@ -7,9 +7,9 @@ import { quickIntent } from './intent.js';
 const $ = (id) => document.getElementById(id);
 
 function setState(state, text) {
-  $('mic').dataset.state = state;
-  $('mic-label').textContent = text;
-  $('mic-label').classList.toggle('listening', state === 'listening');
+  $('home-mic').dataset.state = state;
+  $('home-status').textContent = text;
+  $('home-status').classList.toggle('listening', state === 'listening');
 }
 
 /** Opens the part the user needs, carrying their words in, without an extra AI call. */
@@ -18,7 +18,7 @@ export function homeText(text, lang, start) {
 }
 
 export async function homeMic(lang, start) {
-  if (!canListen) return $('typed').focus();
+  if (!canListen) return $('home-text').focus();
   if (isListening()) return finishListening();
   stopSpeaking();
   setState('listening', t('micListening', lang));
@@ -29,13 +29,13 @@ export async function homeMic(lang, start) {
     setState('idle', t('notHeard', lang));
   } catch (err) {
     console.error('home listen failed', err);
-    setState('idle', t('homeMic', lang));
-    if (err.message === 'not-allowed') $('typed').focus();
+    setState('idle', '');
+    if (err.message === 'not-allowed') $('home-text').focus();
   }
 }
 
-/** Resting state of the composer on the home screen. */
-export function resetHome(lang) {
+/** Resting state of the home screen's ask box. */
+export function resetHome() {
   stopListening();
-  setState('idle', t('homeMic', lang));
+  setState('idle', '');
 }

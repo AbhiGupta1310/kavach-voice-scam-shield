@@ -221,7 +221,17 @@ class Convo {
   clearButtons() { this.actions.replaceChildren(); }
   micPressed() { return isListening() ? finishListening() : this.startListening(); }
   submitText(text) { stopSpeaking(); this.bubble(text, 'user'); this.deliver({ text }); }
-  submitImage(image) { stopSpeaking(); this.bubble(t('photoSent', this.lang), 'user'); this.deliver({ image }); }
+  /** The user's screenshot, shown as a thumbnail in their own message bubble. */
+  photo(dataUrl) {
+    const bubble = el('div', 'bubble bubble-photo');
+    const img = el('img');
+    img.src = dataUrl;
+    img.alt = t('photoSent', this.lang);
+    bubble.append(img);
+    return this.append(messageRow('user', bubble, { lang: this.lang }));
+  }
+
+  submitImage(image) { stopSpeaking(); this.photo(image); this.deliver({ image }); }
 }
 
 export function createConvo(lang) {

@@ -34,13 +34,21 @@
     <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
     <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol>
     <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
   </svg>
 
+  <a id="topbar" class="topbar" href="tel:1930"><svg class="ico"><use href="#i-phone"/></svg><span data-t="topbar"></span><svg class="ico"><use href="#i-arrow"/></svg></a>
   <header class="bar">
     <button id="home-btn" class="bar-back" data-t-aria="home" hidden><svg class="ico"><use href="#i-back"/></svg></button>
     <div class="bar-id">
-      <span class="avatar"><svg class="ico"><use href="#i-shield"/></svg></span>
+      <span class="logo"><svg class="ico"><use href="#i-shield"/></svg></span>
       <span class="bar-text">
         <strong data-t="appName"></strong>
         <small id="screen-title" data-t="tagline"></small>
@@ -57,22 +65,71 @@
     <div id="offline" class="notice" role="status" hidden><svg class="ico"><use href="#i-wifi-off"/></svg><span data-t="offline"></span></div>
     <div id="voice-notice" class="notice" role="status" hidden><svg class="ico"><use href="#i-volume"/></svg><span data-t="voiceBroken"></span></div>
 
-    <section id="home" class="thread">
-      <div class="msg from-kavach">
-        <span class="avatar"><svg class="ico"><use href="#i-shield"/></svg></span>
-        <div class="bubble">
-          <p class="bubble-lead"><span data-t="greet"></span>! <span data-t="homeAsk"></span></p>
-          <p data-t="homeLede"></p>
+    <section id="home">
+      <div class="hero">
+        <span class="pill"><span class="dot"></span><span data-t="heroPill"></span></span>
+        <h1 class="hero-title" data-t="heroTitle"></h1>
+        <p class="hero-lede" data-t="heroLede"></p>
+        <form id="home-form" class="ask-card">
+          <textarea id="home-text" rows="3" data-t-placeholder="heroPlaceholder"></textarea>
+          <div class="ask-row">
+            <button id="home-mic" type="button" class="btn btn-soft" data-state="idle"><svg class="ico"><use href="#i-mic"/></svg><span data-t="heroSpeak"></span></button>
+            <button type="submit" class="btn btn-primary"><span data-t="heroCheck"></span><svg class="ico"><use href="#i-arrow"/></svg></button>
+          </div>
+          <label class="upload">
+            <svg class="ico"><use href="#i-camera"/></svg><span data-t="uploadSs"></span>
+            <input id="home-photo" type="file" accept="image/*" hidden>
+          </label>
+          <p id="home-status" class="ask-status" aria-live="polite"></p>
+        </form>
+        <ul class="trust-row">
+          <li><svg class="ico"><use href="#i-check"/></svg><span data-t="trust1"></span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span data-t="trust2"></span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span data-t="trust3"></span></li>
+        </ul>
+        <button id="hear-help" class="link-btn"><svg class="ico"><use href="#i-volume"/></svg><span data-t="hearHelp"></span></button>
+      </div>
+
+      <h2 class="section-title" data-t="stepsTitle"></h2>
+      <div class="steps">
+        <button class="step" data-part="check">
+          <span class="step-icon"><svg class="ico"><use href="#i-shield"/></svg></span>
+          <span class="tag" data-t="stepA_tag"></span>
+          <strong data-t="stepA_title"></strong>
+          <span class="step-desc" data-t="stepA_desc"></span>
+          <span class="step-link"><span data-t="stepA_link"></span><svg class="ico"><use href="#i-arrow"/></svg></span>
+        </button>
+        <button class="step step-urgent" data-part="report">
+          <span class="step-icon"><svg class="ico"><use href="#i-lifebuoy"/></svg></span>
+          <span class="tag" data-t="stepB_tag"></span>
+          <strong data-t="stepB_title"></strong>
+          <span class="step-desc" data-t="stepB_desc"></span>
+          <span class="step-link"><span data-t="stepB_link"></span><svg class="ico"><use href="#i-arrow"/></svg></span>
+        </button>
+        <button class="step" data-part="drill">
+          <span class="step-icon"><svg class="ico"><use href="#i-phone-in"/></svg></span>
+          <span class="tag" data-t="stepC_tag"></span>
+          <strong data-t="stepC_title"></strong>
+          <span class="step-desc" data-t="stepC_desc"></span>
+          <span class="step-link"><span data-t="stepC_link"></span><svg class="ico"><use href="#i-arrow"/></svg></span>
+        </button>
+      </div>
+
+      <div class="band">
+        <h2 class="section-title" data-t="scamsTitle"></h2>
+        <div class="scams" tabindex="0">
+          <button class="scam-card" data-part="drill" data-seed="kyc"><span class="scam-icon"><svg class="ico"><use href="#i-bank"/></svg></span><strong data-t="scamKyc"></strong><q data-t="scamKycQ"></q><span class="step-link"><span data-t="practise"></span><svg class="ico"><use href="#i-arrow"/></svg></span></button>
+          <button class="scam-card" data-part="drill" data-seed="parcel"><span class="scam-icon"><svg class="ico"><use href="#i-package"/></svg></span><strong data-t="scamParcel"></strong><q data-t="scamParcelQ"></q><span class="step-link"><span data-t="practise"></span><svg class="ico"><use href="#i-arrow"/></svg></span></button>
+          <button class="scam-card" data-part="drill" data-seed="bijli"><span class="scam-icon"><svg class="ico"><use href="#i-zap"/></svg></span><strong data-t="scamBijli"></strong><q data-t="scamBijliQ"></q><span class="step-link"><span data-t="practise"></span><svg class="ico"><use href="#i-arrow"/></svg></span></button>
+          <button class="scam-card" data-part="check" data-seed-t="scamArrestQ"><span class="scam-icon"><svg class="ico"><use href="#i-video"/></svg></span><strong data-t="scamArrest"></strong><q data-t="scamArrestQ"></q><span class="step-link"><span data-t="checkExample"></span><svg class="ico"><use href="#i-arrow"/></svg></span></button>
+          <button class="scam-card" data-part="check" data-seed-t="scamPrizeQ"><span class="scam-icon"><svg class="ico"><use href="#i-gift"/></svg></span><strong data-t="scamPrize"></strong><q data-t="scamPrizeQ"></q><span class="step-link"><span data-t="checkExample"></span><svg class="ico"><use href="#i-arrow"/></svg></span></button>
         </div>
-        <button id="hear-help" class="replay" data-t-aria="repeat"><svg class="ico"><use href="#i-volume"/></svg></button>
       </div>
-      <div class="replies">
-        <button class="reply" data-part="check"><svg class="ico"><use href="#i-ask"/></svg><span><strong data-t="partA"></strong><small data-t="partAsub"></small></span></button>
-        <button class="reply reply-urgent" data-part="report"><svg class="ico"><use href="#i-lifebuoy"/></svg><span><strong data-t="partB"></strong><small data-t="partBsub"></small></span></button>
-        <button class="reply" data-part="drill"><svg class="ico"><use href="#i-phone-in"/></svg><span><strong data-t="partC"></strong><small data-t="partCsub"></small></span></button>
-      </div>
-      <p class="note"><svg class="ico"><use href="#i-shield"/></svg><span data-t="trust"></span></p>
-      <a class="note note-link" href="tel:1930"><svg class="ico"><use href="#i-phone"/></svg><span data-t="helpline"></span><strong>1930</strong></a>
+
+      <footer class="foot">
+        <p><svg class="ico"><use href="#i-shield"/></svg><span data-t="trust"></span></p>
+        <a href="tel:1930"><svg class="ico"><use href="#i-phone"/></svg><span data-t="helpline"></span> <strong>1930</strong></a>
+      </footer>
     </section>
 
     <section id="settings" hidden>
@@ -92,11 +149,17 @@
       <form id="family-form" class="field" novalidate>
         <span class="field-label"><svg class="ico"><use href="#i-users"/></svg><span data-t="family"></span></span>
         <p class="field-help" data-t="familyHelp"></p>
-        <label class="input"><span data-t="familyName"></span><input id="family-name" autocomplete="off" maxlength="40"></label>
-        <label class="input"><span data-t="familyPhone"></span><input id="family-phone" type="tel" inputmode="tel" autocomplete="off" maxlength="16"></label>
-        <p id="family-error" class="field-error" data-t="familyInvalid" hidden></p>
-        <button type="submit" class="act primary"><span data-t="save"></span></button>
-        <p id="saved-note" class="saved" role="status" data-t="saved" hidden></p>
+        <ul id="family-list" class="family-list"></ul>
+        <p id="family-empty" class="field-help" data-t="familyNone"></p>
+        <p id="family-full" class="field-help" data-t="familyFull" hidden></p>
+        <div id="family-add" class="family-add">
+          <span class="field-label field-sub" data-t="familyAddTitle"></span>
+        <label class="input"><span data-t="familyName"></span><input id="family-name" autocomplete="off" maxlength="40" data-t-placeholder="familyNameHint"></label>
+        <label class="input"><span data-t="familyPhone"></span><input id="family-phone" type="tel" inputmode="tel" autocomplete="off" maxlength="16" data-t-placeholder="familyPhoneHint"></label>
+        <p id="family-error" class="field-error" role="alert" hidden></p>
+        <button type="submit" class="act primary"><svg class="ico"><use href="#i-users"/></svg><span data-t="familyAdd"></span></button>
+        </div>
+        <p id="saved-note" class="saved" role="status" data-t="familyAdded" hidden></p>
       </form>
     </section>
 

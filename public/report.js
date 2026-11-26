@@ -3,7 +3,7 @@
 import { t } from './i18n.js';
 import { api, el, cardHead } from './convo.js';
 import { buildSummary, summaryParts, SUMMARY_FIELDS } from './summary.js';
-import { loadSettings, hasFamily } from './settings.js';
+import { loadSettings, primaryFamily } from './settings.js';
 
 const MAX_TURNS = 12;
 
@@ -69,8 +69,9 @@ async function converse(ctx, state, seed) {
 }
 
 async function share(text, settings) {
-  if (hasFamily(settings)) {
-    window.open(`https://wa.me/91${settings.familyPhone}?text=${encodeURIComponent(text)}`, '_blank');
+  const primary = primaryFamily(settings);
+  if (primary) {
+    window.open(`https://wa.me/91${primary.phone}?text=${encodeURIComponent(text)}`, '_blank');
     return;
   }
   if (navigator.share) {
@@ -97,7 +98,8 @@ function complaintCard(slots, lang) {
 function finishButtons(ctx, text) {
   const { lang } = ctx;
   const settings = loadSettings();
-  const shareLabel = hasFamily(settings) ? t('sendFamily', lang, { name: settings.familyName }) : t('shareFamily', lang);
+  const primary = primaryFamily(settings);
+  const shareLabel = primary ? t('sendFamily', lang, { name: primary.name }) : t('shareFamily', lang);
   ctx.buttons([
     { label: shareLabel, icon: 'share', className: 'primary', onClick: () => share(text, settings) },
     { label: t('call1930', lang), icon: 'phone', className: 'danger', href: 'tel:1930' },

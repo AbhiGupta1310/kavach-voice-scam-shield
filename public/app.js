@@ -30,7 +30,8 @@ function show(screen, title) {
   $('home').hidden = !home;
   $('convo').hidden = screen !== 'convo';
   $('settings').hidden = screen !== 'settings';
-  $('dock').hidden = screen === 'settings';
+  $('dock').hidden = screen !== 'convo';
+  $('topbar').hidden = !home;
   $('home-btn').hidden = home;
   $('lang-switch').hidden = !home;
   $('settings-btn').hidden = !home;
@@ -41,7 +42,7 @@ function show(screen, title) {
 function goHome() {
   endSession();
   ctx = null;
-  resetHome(settings.lang);
+  resetHome();
   show('home');
 }
 
@@ -94,8 +95,7 @@ function sendTyped() {
   if (!text) return;
   $('typed').value = '';
   fitComposer();
-  if (ctx) ctx.submitText(text);
-  else homeText(text, settings.lang, start);
+  ctx?.submitText(text);
 }
 
 function updateOnline() {
@@ -103,22 +103,40 @@ function updateOnline() {
 }
 
 function bindEvents() {
-  document.querySelectorAll('[data-part]').forEach((b) => b.addEventListener('click', () => start(b.dataset.part)));
   document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
     settings.lang = b.dataset.lang;
     saveSettings(settings);
     applyLang();
-    resetHome(settings.lang);
+    resetHome();
     warmVoice();
   }));
   $('home-btn').addEventListener('click', goHome);
   $('settings-btn').addEventListener('click', openSettings);
   $('hear-help').addEventListener('click', () => { stopSpeaking(); speak(t('homeSpoken', settings.lang), settings.lang); });
-  $('mic').addEventListener('click', () => (ctx ? ctx.micPressed() : homeMic(settings.lang, start)));
+  $('mic').addEventListener('click', () => ctx?.micPressed());
+  $('home-mic').addEventListener('click', () => homeMic(settings.lang, start));
+  $('home-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = $('home-text').value.trim();
+    if (!text) return $('home-text').focus();
+    $('home-text').value = '';
+    homeText(text, settings.lang, start);
+  });
+  // Journey steps and scam cards: data-seed is a drill scenario or literal text, data-seed-t an i18n key.
+  document.querySelectorAll('[data-part]').forEach((b) => b.addEventListener('click', () => {
+    const seed = b.dataset.seedT ? t(b.dataset.seedT, settings.lang) : b.dataset.seed;
+    start(b.dataset.part, seed);
+  }));
   $('typed-form').addEventListener('submit', (e) => { e.preventDefault(); sendTyped(); });
   $('typed').addEventListener('input', fitComposer);
   $('typed').addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendTyped(); }
+  });
+  $('home-photo').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try { start('check', { image: await readImage(file) }); } catch (err) { console.error('photo read failed', err); }
   });
   $('photo').addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
@@ -157,7 +175,7 @@ bindSettings(settings);
 applySettings(settings);
 applyLang();
 updateOnline();
-resetHome(settings.lang);
+resetHome();
 show('home');
 warmVoice();
 handleShare();
