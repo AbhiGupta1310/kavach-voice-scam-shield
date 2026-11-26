@@ -1,6 +1,7 @@
-// Natural voice through OpenRouter (openai/gpt-audio-mini). The phone's own voice is the fallback.
-// OpenRouter refuses this model while the account enforces Zero Data Retention, so we probe once
-// and re-check every few minutes instead of making every spoken line wait for a refusal.
+// Optional natural voice through OpenRouter (openai/gpt-audio-mini). Off unless KAVACH_NATURAL_VOICE=on,
+// because OpenRouter refuses this model while the account enforces Zero Data Retention; by default the
+// phone's own voice speaks. When on, we probe once and re-check every few minutes instead of making
+// every spoken line wait for a refusal.
 const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
 const MODEL = process.env.OPENROUTER_TTS_MODEL || 'openai/gpt-audio-mini';
 const TIMEOUT_MS = 9000;
@@ -111,7 +112,7 @@ async function probe() {
  * last known answer and refreshes in the background every few minutes.
  */
 export function ttsAvailable() {
-  if (!process.env.OPENROUTER_API_KEY || process.env.KAVACH_TTS_PROBE === 'off') return false;
+  if (!process.env.OPENROUTER_API_KEY || process.env.KAVACH_NATURAL_VOICE !== 'on') return false;
   if (!probing && Date.now() - checkedAt > RECHECK_MS) probing = probe();
   return available === true;
 }

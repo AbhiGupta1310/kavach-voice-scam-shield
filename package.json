@@ -7,7 +7,7 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "KAVACH_TTS_PROBE=off node --test",
+    "test": "node --test",
     "start": "node server.js",
     "eval": "node scripts/eval.js"
   },

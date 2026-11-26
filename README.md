@@ -62,7 +62,7 @@ The spec's safety rules are enforced in code, not only in prompts, because one b
 
 ## Beyond the brief
 
-- **Natural voice (OpenRouter only)**: Kavach speaks through `openai/gpt-audio-mini` on OpenRouter, with the same key. The server checks the model is allowed for the account (it is blocked while OpenRouter Zero Data Retention is enforced) and otherwise uses the phone's voice, preferring Google's natural network voices. Every audio reply's transcript is compared with the safety-filtered text, and audio that says anything else is never played.
+- **Optional natural voice (OpenRouter only)**: set `KAVACH_NATURAL_VOICE=on` to speak through `openai/gpt-audio-mini` with the same key. OpenRouter blocks that model while your account enforces Zero Data Retention, so it is off by default and the phone's own voice speaks. When on, every audio reply's transcript is compared with the safety-filtered text, and audio that says anything else is never played.
 - **Chat-style app**: Kavach talks in message bubbles (tap the speaker to hear any message again), choices appear as reply buttons, and a familiar message bar holds a big mic and a text box.
 - **Voice-first home**: one big mic. Say what happened and Kavach opens the right part with your words already in it ("मेरे पैसे कट गए" goes straight to the urgent 1930 steps).
 - **Share to Kavach**: once installed, Kavach appears in Android's Share menu. Long-press a suspicious WhatsApp or SMS message, Share, Kavach: it is checked immediately, no reading aloud needed.
