@@ -1,0 +1,15 @@
+# One-click deploy on Render (render.com): New > Blueprint > pick this repo.
+# Render gives an HTTPS URL, which phones need for the microphone.
+services:
+  - type: web
+    name: kavach
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: OPENROUTER_API_KEY
+        sync: false # paste the key in the Render dashboard; never commit it
+      - key: SAFE_BROWSING_KEY
+        sync: false

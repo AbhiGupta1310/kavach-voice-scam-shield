@@ -1,0 +1,7 @@
+node_modules/
+.env
+.DS_Store
+*.log
+
+# Organiser brief (not ours to publish)
+EnfoldAI_Hackathon_Voice_Track_26.pdf

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e4d45">
+  <meta name="description" content="Talk to Kavach in Hindi or English to check if a message or call is a scam.">
+  <title>Kavach</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <!-- Line icons (Lucide, ISC licence) -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-ask" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-lifebuoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-phone-in" viewBox="0 0 24 24"><polyline points="16 2 16 8 22 8"/><line x1="22" x2="16" y1="2" y2="8"/><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-phone-off" viewBox="0 0 24 24"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="22" x2="2" y1="2" y2="22"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.7"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  </svg>
+
+  <header class="bar">
+    <button id="home-btn" class="bar-back" data-t-aria="home" hidden><svg class="ico"><use href="#i-back"/></svg></button>
+    <div class="bar-id">
+      <span class="avatar"><svg class="ico"><use href="#i-shield"/></svg></span>
+      <span class="bar-text">
+        <strong data-t="appName"></strong>
+        <small id="screen-title" data-t="tagline"></small>
+      </span>
+    </div>
+    <div id="lang-switch" class="lang" role="group" aria-label="Language">
+      <button data-lang="hi-IN" aria-pressed="true">हिं</button>
+      <button data-lang="en-IN" aria-pressed="false">EN</button>
+    </div>
+    <button id="settings-btn" class="bar-icon" data-t-aria="settings"><svg class="ico"><use href="#i-sliders"/></svg></button>
+  </header>
+
+  <main>
+    <div id="offline" class="notice" role="status" hidden><svg class="ico"><use href="#i-wifi-off"/></svg><span data-t="offline"></span></div>
+    <div id="voice-notice" class="notice" role="status" hidden><svg class="ico"><use href="#i-volume"/></svg><span data-t="voiceBroken"></span></div>
+
+    <section id="home" class="thread">
+      <div class="msg from-kavach">
+        <span class="avatar"><svg class="ico"><use href="#i-shield"/></svg></span>
+        <div class="bubble">
+          <p class="bubble-lead"><span data-t="greet"></span>! <span data-t="homeAsk"></span></p>
+          <p data-t="homeLede"></p>
+        </div>
+        <button id="hear-help" class="replay" data-t-aria="repeat"><svg class="ico"><use href="#i-volume"/></svg></button>
+      </div>
+      <div class="replies">
+        <button class="reply" data-part="check"><svg class="ico"><use href="#i-ask"/></svg><span><strong data-t="partA"></strong><small data-t="partAsub"></small></span></button>
+        <button class="reply reply-urgent" data-part="report"><svg class="ico"><use href="#i-lifebuoy"/></svg><span><strong data-t="partB"></strong><small data-t="partBsub"></small></span></button>
+        <button class="reply" data-part="drill"><svg class="ico"><use href="#i-phone-in"/></svg><span><strong data-t="partC"></strong><small data-t="partCsub"></small></span></button>
+      </div>
+      <p class="note"><svg class="ico"><use href="#i-shield"/></svg><span data-t="trust"></span></p>
+      <a class="note note-link" href="tel:1930"><svg class="ico"><use href="#i-phone"/></svg><span data-t="helpline"></span><strong>1930</strong></a>
+    </section>
+
+    <section id="settings" hidden>
+      <div class="field">
+        <span class="field-label" data-t="speechSpeed"></span>
+        <div class="seg" data-setting="speed">
+          <button data-value="slow" data-t="slow"></button><button data-value="normal" data-t="normal"></button><button data-value="fast" data-t="fast"></button>
+        </div>
+        <button id="test-voice" class="link-btn"><svg class="ico"><use href="#i-volume"/></svg><span data-t="testVoice"></span></button>
+      </div>
+      <div class="field">
+        <span class="field-label" data-t="textSize"></span>
+        <div class="seg" data-setting="textSize">
+          <button data-value="normal" data-t="sizeNormal"></button><button data-value="large" data-t="sizeLarge"></button>
+        </div>
+      </div>
+      <form id="family-form" class="field" novalidate>
+        <span class="field-label"><svg class="ico"><use href="#i-users"/></svg><span data-t="family"></span></span>
+        <p class="field-help" data-t="familyHelp"></p>
+        <label class="input"><span data-t="familyName"></span><input id="family-name" autocomplete="off" maxlength="40"></label>
+        <label class="input"><span data-t="familyPhone"></span><input id="family-phone" type="tel" inputmode="tel" autocomplete="off" maxlength="16"></label>
+        <p id="family-error" class="field-error" data-t="familyInvalid" hidden></p>
+        <button type="submit" class="act primary"><span data-t="save"></span></button>
+        <p id="saved-note" class="saved" role="status" data-t="saved" hidden></p>
+      </form>
+    </section>
+
+    <section id="convo" hidden>
+      <div id="practice-banner" class="notice notice-practice" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-t="practiceBanner"></span></div>
+      <a id="sticky-1930" class="call-strip" href="tel:1930" hidden><svg class="ico"><use href="#i-phone"/></svg><span data-t="call1930"></span></a>
+      <div id="progress" class="progress" hidden><span id="progress-label"></span><div class="progress-bar"><i id="progress-fill"></i></div></div>
+      <div id="log" class="thread" aria-live="polite"></div>
+      <div id="actions" class="replies"></div>
+    </section>
+  </main>
+
+  <div id="dock" class="composer">
+    <form id="typed-form" class="composer-row">
+      <label id="photo-label" class="composer-icon" data-t-aria="sendPhoto" hidden>
+        <svg class="ico"><use href="#i-camera"/></svg>
+        <input id="photo" type="file" accept="image/*" hidden>
+      </label>
+      <textarea id="typed" rows="1" data-t-placeholder="typeHere" enterkeyhint="send"></textarea>
+      <button id="send-btn" type="submit" class="composer-icon composer-send" data-t-aria="send" hidden><svg class="ico"><use href="#i-send"/></svg></button>
+      <button id="mic" type="button" class="mic" data-state="idle" aria-describedby="mic-label"><svg class="ico"><use href="#i-mic"/></svg></button>
+    </form>
+    <div id="mic-label" class="mic-label" aria-live="polite"></div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

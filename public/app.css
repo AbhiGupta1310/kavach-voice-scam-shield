@@ -1,0 +1,218 @@
+/* Kavach: a calm chat with a trusted helper. Familiar messaging patterns (bubbles, quick replies,
+   a composer with a big mic) so a 50+ user already knows how to use it. */
+:root {
+  --paper: #f2f4f3;
+  --surface: #ffffff;
+  --ink: #15201d;
+  --muted: #5d6a66;
+  --line: #dbe2df;
+  --brand: #0e4d45;
+  --brand-2: #13675c;
+  --brand-soft: #e3efeb;
+  --scam: #b42318;
+  --scam-soft: #fdeceb;
+  --safe: #18794e;
+  --safe-soft: #e7f5ed;
+  --unsure: #9a5b00;
+  --unsure-soft: #fdf3e1;
+  --shadow: 0 1px 2px rgba(16, 40, 36, 0.08);
+  --composer-h: 7.5rem;
+  font-size: 20px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+  line-height: 1.45;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+button, a, label, input, textarea { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--brand-2); outline-offset: 2px; }
+.sprite { position: absolute; width: 0; height: 0; }
+.ico { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Header: like a chat header ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 10px;
+  min-height: 64px; padding: 8px 12px 8px 16px;
+  background: var(--brand); color: #fff;
+}
+.bar-back { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -8px; border: none; border-radius: 50%; background: none; color: #fff; }
+.bar-id { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+.bar .avatar { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.bar-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.bar-text strong { font-size: 1.1rem; font-weight: 700; }
+.bar-text small { font-size: 0.8rem; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lang { display: flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); }
+.lang button { min-width: 46px; min-height: 38px; padding: 0 10px; border: none; border-radius: 999px; background: none; color: #fff; font-weight: 600; opacity: 0.8; }
+.lang button[aria-pressed="true"] { background: #fff; color: var(--brand); opacity: 1; }
+.bar-icon { display: grid; place-items: center; width: 44px; height: 44px; border: none; border-radius: 50%; background: none; color: #fff; }
+
+main { max-width: 600px; margin: 0 auto; padding: 16px 12px calc(var(--composer-h) + 24px); }
+
+/* ---------- Thread ---------- */
+.thread { display: flex; flex-direction: column; gap: 12px; }
+.msg { display: flex; align-items: flex-end; gap: 8px; }
+.msg.from-user { justify-content: flex-end; }
+.avatar {
+  display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--brand-soft); color: var(--brand);
+}
+.avatar .ico { width: 20px; height: 20px; }
+.from-caller .avatar { background: var(--scam-soft); color: var(--scam); }
+.bubble {
+  max-width: 80%; padding: 10px 14px; border-radius: 18px;
+  background: var(--surface); box-shadow: var(--shadow);
+  font-size: 1.1rem; overflow-wrap: anywhere;
+}
+.bubble p { margin: 0; }
+.bubble p + p { margin-top: 6px; color: var(--muted); font-size: 1rem; }
+.bubble-lead { font-weight: 700; font-size: 1.25rem; }
+.from-kavach .bubble, .from-caller .bubble { border-bottom-left-radius: 6px; }
+.from-user .bubble { background: var(--brand); color: #fff; border-bottom-right-radius: 6px; }
+.from-caller .bubble { box-shadow: inset 0 0 0 1.5px #f1c5c0; }
+.who { display: block; margin-bottom: 2px; font-size: 0.8rem; font-weight: 700; color: var(--scam); }
+.replay {
+  display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%;
+  border: none; background: transparent; color: var(--muted);
+}
+.replay:active { background: var(--brand-soft); color: var(--brand); }
+.replay .ico { width: 20px; height: 20px; }
+.msg .card { flex: 1; min-width: 0; }
+
+/* "Typing" dots inside a Kavach bubble while the AI works */
+.typing { display: flex; gap: 5px; padding: 6px 2px; }
+.typing span { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); opacity: 0.3; animation: blink 1.2s infinite; }
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink { 40% { opacity: 1; } }
+
+/* ---------- Quick replies (home choices and in-chat actions) ---------- */
+.replies { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 0 44px; }
+.replies:empty { display: none; }
+/* During a practice call, Hang up stays on screen just above the composer, like a real call. */
+#actions:has(.big) {
+  position: sticky; bottom: var(--composer-h); z-index: 5; margin: 8px -12px 0; padding: 10px 12px;
+  background: var(--paper);
+}
+/* New messages scroll to just above the composer (and the Hang up bar), never underneath them. */
+.msg { scroll-margin-bottom: calc(var(--composer-h) + 24px); }
+#convo:has(.big) .msg { scroll-margin-bottom: calc(var(--composer-h) + 110px); }
+#actions { scroll-margin-bottom: calc(var(--composer-h) + 16px); }
+.reply, .act {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 16px;
+  border: 1.5px solid var(--brand); border-radius: 16px; background: var(--surface); color: var(--brand);
+  text-align: left; text-decoration: none; font-weight: 600; font-size: 1.05rem;
+}
+.reply span { display: flex; flex-direction: column; line-height: 1.25; }
+.reply strong { font-size: 1.1rem; }
+.reply small { font-weight: 400; font-size: 0.9rem; color: var(--muted); }
+.reply:active, .act:active { background: var(--brand-soft); }
+.reply-urgent { border-color: var(--scam); color: var(--scam); }
+.act { justify-content: center; text-align: center; }
+.act.primary { background: var(--brand); color: #fff; }
+.act.danger { background: var(--scam); border-color: var(--scam); color: #fff; }
+.act.big { min-height: 68px; font-size: 1.2rem; }
+
+.note { display: flex; align-items: center; gap: 8px; margin: 10px 0 0 44px; color: var(--muted); font-size: 0.9rem; text-decoration: none; }
+.note .ico { width: 18px; height: 18px; }
+.note-link strong { color: var(--scam); font-size: 1.05rem; }
+
+/* ---------- Result cards (sent by Kavach) ---------- */
+.card { background: var(--surface); border-radius: 18px; border-bottom-left-radius: 6px; box-shadow: var(--shadow); overflow: hidden; }
+.card-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; font-size: 1.35rem; font-weight: 800; }
+.card-body { padding: 4px 16px 16px; }
+.card-body p { margin: 0; font-size: 1.1rem; }
+.label { display: block; margin: 12px 0 2px; font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+.card-body > :first-child .label, .card-body > .label:first-child { margin-top: 8px; }
+.verdict.scam .card-head { background: var(--scam-soft); color: var(--scam); }
+.verdict.safe .card-head { background: var(--safe-soft); color: var(--safe); }
+.verdict.unsure .card-head { background: var(--unsure-soft); color: var(--unsure); }
+.verdict.help .card-head { background: var(--brand-soft); color: var(--brand); }
+.todo { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: var(--paper); }
+.todo .label { margin-top: 0; }
+.todo p { font-weight: 700; }
+.link-warnings, .missed-list { margin: 2px 0 0; padding-left: 22px; font-size: 1.05rem; }
+.link-warnings li::marker, .missed-list li::marker { color: var(--scam); }
+
+.complaint .card-head { background: var(--brand-soft); color: var(--brand); }
+.complaint dl { margin: 0; }
+.complaint .row { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.complaint dt { font-size: 0.85rem; color: var(--muted); }
+.complaint dd { margin: 0; font-weight: 600; font-size: 1.1rem; overflow-wrap: anywhere; }
+.complaint dd.missing { color: var(--muted); font-weight: 400; }
+.complaint .foot { margin-top: 10px; font-size: 0.9rem; color: var(--muted); }
+.debrief .card-head { background: var(--brand-soft); color: var(--brand); }
+.debrief .good .label { color: var(--safe); }
+.debrief .missed .label { color: var(--scam); }
+
+/* ---------- Status strips above the chat ---------- */
+.notice { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 10px 14px; border-radius: 12px; background: var(--unsure-soft); color: #6b3f00; font-weight: 600; }
+.notice-practice { background: repeating-linear-gradient(-45deg, var(--unsure-soft) 0 12px, #faeacb 12px 24px); border: 1px solid #e9c77b; }
+.call-strip {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; margin-bottom: 14px;
+  border-radius: 14px; background: var(--scam); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem;
+}
+.progress { margin-bottom: 14px; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.progress-bar { height: 6px; margin-top: 4px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.progress-bar i { display: block; height: 100%; width: 0; background: var(--brand); border-radius: inherit; transition: width 0.4s ease; }
+
+/* ---------- Composer: type or tap the mic, like any messaging app ---------- */
+.composer {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  padding: 10px 12px calc(8px + env(safe-area-inset-bottom));
+  background: var(--paper); border-top: 1px solid var(--line);
+}
+.composer-row { display: flex; align-items: flex-end; gap: 8px; max-width: 600px; margin: 0 auto; }
+#typed {
+  flex: 1; min-height: 56px; max-height: 140px; padding: 14px 18px; resize: none;
+  border: 1.5px solid var(--line); border-radius: 28px; background: var(--surface); font-size: 1.05rem; line-height: 1.4;
+}
+#typed:focus { border-color: var(--brand); outline: none; }
+.composer-icon {
+  display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 50%;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--brand); cursor: pointer;
+}
+.composer-send { background: var(--brand-soft); border-color: var(--brand-soft); }
+.mic {
+  position: relative; display: grid; place-items: center; flex: none; width: 64px; height: 64px;
+  border: none; border-radius: 50%; background: var(--brand); color: #fff;
+  box-shadow: 0 4px 14px rgba(14, 77, 69, 0.35); transition: background 0.2s ease;
+}
+.mic .ico { width: 30px; height: 30px; }
+.mic[data-state="busy"] { background: #a7b3af; box-shadow: none; }
+.mic[data-state="listening"] { background: var(--scam); box-shadow: 0 4px 14px rgba(180, 35, 24, 0.35); }
+.mic[data-state="listening"]::before, .mic[data-state="listening"]::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--scam);
+  animation: ripple 1.6s ease-out infinite;
+}
+.mic[data-state="listening"]::after { animation-delay: 0.8s; }
+@keyframes ripple { from { transform: scale(1); opacity: 0.6; } to { transform: scale(1.5); opacity: 0; } }
+.mic-label { max-width: 600px; margin: 6px auto 0; min-height: 1.4em; text-align: center; font-size: 0.95rem; font-weight: 600; color: var(--muted); }
+.mic-label.listening { color: var(--scam); }
+
+/* ---------- Settings ---------- */
+.field { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; padding: 16px; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); }
+.field-label { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.05rem; }
+.field-help { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.field-error { margin: 0; color: var(--scam); font-weight: 600; }
+.saved { margin: 0; color: var(--safe); font-weight: 700; text-align: center; }
+.link-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: none; background: none; color: var(--brand); font-weight: 600; }
+.seg { display: flex; padding: 4px; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); }
+.seg button { flex: 1; min-height: 50px; border: none; border-radius: 10px; background: none; font-weight: 600; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--brand); box-shadow: var(--shadow); }
+.input { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.input input { min-height: 54px; padding: 0 14px; font-size: 1.1rem; color: var(--ink); border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); }
+.input input:focus { border-color: var(--brand); outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mic[data-state="listening"]::before, .mic[data-state="listening"]::after { animation: none; }
+  .typing span { animation: none; opacity: 0.6; }
+  .progress-bar i { transition: none; }
+}
