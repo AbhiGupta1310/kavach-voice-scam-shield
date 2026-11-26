@@ -1,7 +1,7 @@
 // Network-first for the app shell, so users always get the latest version when online, and the
 // app still opens (showing the offline notice and the 1930 button) when the connection drops.
 // API calls are never cached: verdicts must always be fresh and nothing personal is kept.
-const CACHE = 'kavach-v7';
+const CACHE = 'kavach-v8';
 const SHELL = [
   '/', '/index.html', '/app.css', '/app.js', '/home.js', '/intent.js', '/convo.js', '/voice.js', '/speech-text.js', '/i18n.js',
   '/settings.js', '/settings-ui.js', '/check.js', '/report.js', '/drill.js', '/summary.js',
