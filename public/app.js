@@ -65,17 +65,18 @@ function openSettings() {
 }
 
 function readImage(file) {
-  // Downscale so the upload stays small on mobile data; 1280px keeps SMS text readable.
+  // Downscale so the upload stays small on mobile data; 1024px keeps SMS text readable (tested on real
+  // screenshots) and lowers image tokens, so the check answers faster.
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
-      const scale = Math.min(1, 1280 / Math.max(img.width, img.height));
+      const scale = Math.min(1, 1024 / Math.max(img.width, img.height));
       const canvas = document.createElement('canvas');
       canvas.width = Math.round(img.width * scale);
       canvas.height = Math.round(img.height * scale);
       canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
       URL.revokeObjectURL(img.src);
-      resolve(canvas.toDataURL('image/jpeg', 0.85));
+      resolve(canvas.toDataURL('image/jpeg', 0.82));
     };
     img.onerror = reject;
     img.src = URL.createObjectURL(file);

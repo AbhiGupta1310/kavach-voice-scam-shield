@@ -37,7 +37,8 @@ async function askModel({ lang, history, image }, scan, dangerous, followupsLeft
     language: LANGUAGE_NAME[lang],
     hints: JSON.stringify(hints),
   });
-  return chatJson({ name: 'check', system, messages: toMessages(history, image), schema: CheckResult });
+  // Screenshots race both models (see llm.js): image reading is slow enough to need it.
+  return chatJson({ name: 'check', system, messages: toMessages(history, image), schema: CheckResult, race: Boolean(image) });
 }
 
 // Deterministic overrides the model cannot talk its way out of.

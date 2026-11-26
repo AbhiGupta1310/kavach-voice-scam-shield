@@ -5,6 +5,9 @@ const DEFAULT_MODEL = 'google/gemini-3.1-flash-lite';
 const FALLBACK_MODEL = 'anthropic/claude-haiku-5.5';
 // 8s per attempt keeps the worst case (primary + fallback) under the spec's 20s answer budget.
 const TIMEOUT_MS = 8000;
+// Reading a screenshot takes the models 4-9 s (measured), so a sequential 8 s + 8 s chain timed out
+// on real photos. For images both models run at once with a longer limit; the first answer wins.
+const RACE_TIMEOUT_MS = 15000;
 
 export class LlmError extends Error {}
 
@@ -31,7 +34,7 @@ function parseJson(content) {
   return JSON.parse(content.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, ''));
 }
 
-async function callOnce(model, { name, system, messages, schema }) {
+async function callOnce(model, { name, system, messages, schema }, requestOptions = {}) {
   const started = Date.now();
   const res = await getClient().chat.completions.create({
     model,
@@ -41,18 +44,37 @@ async function callOnce(model, { name, system, messages, schema }) {
       type: 'json_schema',
       json_schema: { name, strict: true, schema: jsonSchemaFor(schema) },
     },
-  });
+  }, requestOptions);
   const out = schema.parse(parseJson(res.choices[0].message.content ?? ''));
   console.info(`llm ok name=${name} model=${model} ms=${Date.now() - started}`);
   return out;
 }
 
+const modelList = () => [
+  process.env.OPENROUTER_MODEL || DEFAULT_MODEL,
+  process.env.OPENROUTER_FALLBACK_MODEL || FALLBACK_MODEL,
+];
+
+/** Both models at once; the first valid answer wins and the other request is cancelled. */
+async function raceModels(opts) {
+  getClient(); // throws LlmError straight away if there is no key
+  const controllers = modelList().map(() => new AbortController());
+  try {
+    return await Promise.any(modelList().map((model, i) => (
+      callOnce(model, opts, { signal: controllers[i].signal, timeout: RACE_TIMEOUT_MS })
+    )));
+  } catch (err) {
+    const reasons = (err.errors ?? [err]).map((e) => e.message).join(' | ');
+    console.error(`llm race failed name=${opts.name} errs=${reasons}`);
+    throw new LlmError(`all models failed for ${opts.name}`);
+  } finally {
+    controllers.forEach((c) => c.abort());
+  }
+}
+
 async function callModel(opts) {
-  const models = [
-    process.env.OPENROUTER_MODEL || DEFAULT_MODEL,
-    process.env.OPENROUTER_FALLBACK_MODEL || FALLBACK_MODEL,
-  ];
-  for (const model of models) {
+  if (opts.race) return raceModels(opts);
+  for (const model of modelList()) {
     try {
       return await callOnce(model, opts);
     } catch (err) {
