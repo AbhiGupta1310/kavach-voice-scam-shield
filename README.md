@@ -8,6 +8,14 @@ A phone web app that an older person in India can **talk to in Hindi or English*
 | B | पैसे चले गए? / Lost money? | Immediately says "call 1930 and your bank", then talks calmly with the user (one question at a time, never re-asking what they said or don't know) and builds a complaint to read out on the 1930 call, paste into cybercrime.gov.in, or send to family. If it turns out no money was lost, it reassures them and checks the message instead |
 | C | अभ्यास कॉल / Practice call | A pushy (made-up) scam caller for practice, then a friendly debrief naming the warning signs the user missed |
 
+## How it works
+
+![Kavach architecture: the phone handles voice and the screens, the Node.js server checks every request and every AI reply, and OpenRouter provides the model](docs/architecture.png)
+
+The phone does the listening and speaking and keeps all personal data (settings, family numbers). The server is stateless: each request carries the conversation so far, goes through rule-based checks before the model (red flags, hidden instructions, look-alike links), and every model reply goes through a safety filter in code before it reaches the user.
+
+The diagram is an editable Excalidraw file: open [`docs/architecture.excalidraw`](docs/architecture.excalidraw) at [excalidraw.com](https://excalidraw.com) (menu > Open).
+
 ## Run it
 
 Needs Node.js 20+ and an [OpenRouter](https://openrouter.ai) API key.
